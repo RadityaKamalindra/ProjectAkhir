@@ -1,0 +1,115 @@
+PASS  activation request with wrong NIS gives generic 200
+PASS  non-school email gives same generic response
+PASS  confirm without requested code -> 400
+PASS  student1 activated
+PASS  reusing activation code -> 400
+PASS  student2 activated
+PASS  student3 activated
+PASS  weak password rejected by validation -> 400
+PASS  student login returns tokens
+PASS  admin login ok, role ADMIN
+PASS  wrong password -> 401
+PASS  no token -> 401
+PASS  garbage token -> 401
+PASS  account locked after 5 failed logins (429, even with correct password)
+PASS  refresh works
+PASS  old refresh token replay -> 401
+PASS  replay revokes whole token family (new token dead too)
+PASS  student cannot access admin endpoint -> 403
+PASS  student cannot create competition -> 403
+PASS  admin has no student profile endpoint access -> 403
+PASS  mass assignment (role/totalExp) rejected -> 400
+PASS  profile update ok
+PASS  totalExp still 0 after attack
+PASS  categories seeded
+PASS  set interests
+PASS  competitions list paginated with meta
+PASS  LIKE wildcard in search is escaped (no match-all)
+PASS  filters (level+mode+openOnly)
+PASS  recommendation returns scored list, top is Informatics/DS interest
+PASS  registrationUrl javascript: scheme rejected -> 400
+PASS  admin creates DRAFT competition
+PASS  student cannot see DRAFT competition (404)
+PASS  admin archives competition (soft delete)
+PASS  bookmark created
+PASS  duplicate bookmark -> 409
+PASS  cannot delete another student's bookmark (404)
+PASS  deadlines/mine lists saved competition
+PASS  tracker created INTERESTED
+PASS  invalid status transition INTERESTED->FINISHED -> 422
+PASS  valid transition to REGISTERED sets registeredAt
+PASS  BOLA: other student's tracker -> 404
+PASS  tracker history recorded (2 entries)
+PASS  team competition tracker without teamId -> 400
+PASS  team for INDIVIDUAL competition -> 400
+PASS  team created, creator is LEADER
+PASS  non-member cannot invite (404)
+PASS  leader invites student2 by NIS
+PASS  team with <min accepted members cannot submit achievement -> 422
+PASS  student2 accepts invite
+PASS  team view hides NIS/email
+PASS  accepted member can track team competition
+PASS  invitee got in-app notification
+PASS  claiming higher level than competition -> 422 (EXP inflation blocked)
+PASS  client-supplied expAmount rejected -> 400
+PASS  achievement draft created; level forced from competition
+PASS  duplicate submission for same competition -> 409
+PASS  submit without file -> 422
+PASS  exe disguised as .png rejected by magic-byte check -> 422
+PASS  SVG rejected -> 422
+PASS  other student cannot upload to my achievement (404)
+PASS  valid PNG uploaded; storage path not leaked
+PASS  BOLA: other student reads my achievement -> 404
+PASS  BOLA: other student downloads my certificate -> 404
+PASS  owner downloads own certificate (bytes match)
+PASS  approve while still DRAFT -> 409
+PASS  submit ok -> SUBMITTED, message says EXP not given
+PASS  cannot edit after submit -> 409
+PASS  student cannot approve own achievement -> 403
+PASS  approve before screening -> 409
+PASS  admin queue lists submission with NIS
+PASS  screening reject without notes -> 422
+PASS  screening APPROVED -> PENDING_PHYSICAL_VERIFICATION
+PASS  screening gives NO EXP
+PASS  student notified about physical verification
+PASS  approve without physical check recorded -> 422
+PASS  physical verification recorded
+PASS  physical check alone gives NO EXP
+PASS  approve -> VERIFIED, 25 EXP (Kota, Juara 1)
+PASS  second approve -> 409 (no double EXP)
+PASS  student EXP == 25 and ledger == cache
+PASS  EXP history has 1 AWARD transaction
+PASS  badge FIRST_ACHIEVEMENT earned
+PASS  non-leader cannot submit team achievement -> 422
+PASS  team achievement draft: 2 members snapshot
+PASS  team members locked once achievement exists -> 409
+PASS  admin detail flags duplicate certificate hash across achievements
+PASS  6 parallel approves -> exactly one 200, rest 409
+PASS  team EXP: leader 25+40=65, member 40 (full per member, once)
+PASS  ledger equals cache for both
+PASS  external (non-catalog) achievement draft requires/accepts level
+PASS  reject without reason -> 400
+PASS  screening REVISION -> NEEDS_REVISION
+PASS  student can edit after revision request
+PASS  reject with reason -> REJECTED
+PASS  student sees rejection reason, no verifier identity
+PASS  leaderboard: rank 1 = leader (65), me = student2 rank 2, no NIS/email
+PASS  leaderboard requires login
+PASS  admin sees 15 EXP rules
+PASS  duplicate point rule -> 409
+PASS  unknown public passport -> 404
+PASS  student opts in to public passport (random slug)
+PASS  public passport shows verified achievements only, no PII
+PASS  after opt-out passport -> 404
+PASS  audit log has key actions
+PASS  audit log leaks no secrets
+PASS  admin suspends student
+PASS  suspended student loses access immediately (401)
+PASS  suspended student cannot login (403)
+PASS  suspended student refresh token revoked (401)
+PASS  invalid UUID -> 400
+PASS  pagination bounds validated -> 400
+PASS  error format consistent
+PASS  /auth/me leaks no password hash
+
+113 passed, 0 failed
